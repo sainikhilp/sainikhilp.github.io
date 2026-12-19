@@ -63,7 +63,7 @@ a{color:inherit;text-decoration:none}
 
 section{padding-top:120px}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
-h2{font-family:"Bricolage Grotesque";font-size:48px;letter-spacing:-.035em;font-weight:700;line-height:1.04}
+h2{font-family:"Bricolage Grotesque";font-size:48px;letter-spacing:-.035em;font-weight:700;line-height:1.04;text-wrap:balance}
 h2 .it{color:var(--or);font-size:54px}
 
 .lead{font-family:"Bricolage Grotesque";font-size:40px;line-height:1.2;letter-spacing:-.025em;font-weight:600;max-width:900px;margin:120px auto 0;text-align:center;text-wrap:balance}
@@ -94,7 +94,8 @@ h2 .it{color:var(--or);font-size:54px}
 .job.on{border-color:#F3C8A6;box-shadow:0 18px 40px -24px rgba(191,87,0,.35)}
 .job .top{display:flex;justify-content:space-between;gap:20px;align-items:center}
 .who{display:flex;gap:16px;align-items:center}
-.logo{width:46px;height:46px;border-radius:13px;background:var(--c);color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;display:grid;place-items:center;flex:none}
+.logo{width:46px;height:46px;border-radius:13px;background:#fff;border:1px solid var(--line);padding:7px;object-fit:contain;flex:none}
+.logo.tight{padding:3px}
 .job .when{font-size:13.5px;color:var(--muted);font-weight:500}
 .job h3{font-family:"Bricolage Grotesque";font-size:25px;letter-spacing:-.02em;font-weight:650;margin-top:6px}
 .job h3 span{color:var(--muted);font-weight:500}
@@ -239,7 +240,8 @@ html,body{overflow-x:clip}
   .job .top{gap:12px}
   .job .big-n{display:none}
   .who{gap:12px}
-  .logo{width:40px;height:40px;border-radius:11px;font-size:11px}
+  .logo{width:40px;height:40px;border-radius:11px;padding:6px}
+  .logo.tight{padding:3px}
   .job .when{font-size:12.5px}
   .big-n{font-size:24px}
   .big-n small{font-size:11px}
@@ -361,7 +363,7 @@ html,body{overflow-x:clip}
       </nav>
       <div class="jobs">
         <article class="job" id="j1">
-          <div class="top"><div class="who"><span class="logo" style="--c:#14161A" aria-hidden="true">TSA</span><div><div class="when">Jul 2026 — Present · Austin, TX</div><h3>AI Product Engineer <span>at Texas Sports Academy</span></h3></div></div><div class="big-n">92.8%<small>flags auto-scored</small></div></div>
+          <div class="top"><div class="who"><img class="logo tight" src="assets/logos/tsa.png" alt="" width="46" height="46"><div><div class="when">Jul 2026 — Present · Austin, TX</div><h3>AI Product Engineer <span>at Texas Sports Academy</span></h3></div></div><div class="big-n">92.8%<small>flags auto-scored</small></div></div>
           <p class="what">I own the academic-integrity system end to end: the model that reviews flags, the loop that keeps it fair, and the dashboards the ops team runs on. I partner closely with the academic operations and learning support teams who use it every day.</p>
           <div class="more"><div class="more-in">
             <div class="wins">
@@ -373,7 +375,7 @@ html,body{overflow-x:clip}
           </div></div>
         </article>
         <article class="job" id="j2">
-          <div class="top"><div class="who"><span class="logo" style="--c:#6A4DE0" aria-hidden="true">VV</span><div><div class="when">Jan 2026 — Apr 2026 · Austin, TX</div><h3>Machine Learning Researcher <span>at Voila Voice</span></h3></div></div><div class="big-n">+42%<small>sync accuracy</small></div></div>
+          <div class="top"><div class="who"><img class="logo" src="assets/logos/voila.png" alt="" width="46" height="46"><div><div class="when">Jan 2026 — Apr 2026 · Austin, TX</div><h3>Machine Learning Researcher <span>at Voila Voice</span></h3></div></div><div class="big-n">+42%<small>sync accuracy</small></div></div>
           <p class="what">Designed and trained a 192×192 lip-sync generator, doubling the baseline's resolution.</p>
           <div class="more"><div class="more-in">
             <div class="wins">
@@ -385,7 +387,7 @@ html,body{overflow-x:clip}
           </div></div>
         </article>
         <article class="job" id="j3">
-          <div class="top"><div class="who"><span class="logo" style="--c:#0B4F8A" aria-hidden="true">FHLB</span><div><div class="when">May 2025 — Apr 2026 · Remote</div><h3>Business Intelligence Analyst <span>at FHLB Dallas</span></h3></div></div><div class="big-n">90–98%<small>extraction confidence</small></div></div>
+          <div class="top"><div class="who"><img class="logo tight" src="assets/logos/fhlb.svg" alt="" width="46" height="46"><div><div class="when">May 2025 — Apr 2026 · Remote</div><h3>Business Intelligence Analyst <span>at FHLB Dallas</span></h3></div></div><div class="big-n">90–98%<small>extraction confidence</small></div></div>
           <p class="what">Document AI that reads VOEs, tax returns and member certifications, plus an AI request portal.</p>
           <div class="more"><div class="more-in">
             <div class="wins">
@@ -397,7 +399,7 @@ html,body{overflow-x:clip}
           </div></div>
         </article>
         <article class="job" id="j4">
-          <div class="top"><div class="who"><span class="logo" style="--c:#BF5700" aria-hidden="true">TVL</span><div><div class="when">Jan 2025 — Apr 2025 · Austin, TX</div><h3>Associate Consultant <span>at Texas Venture Labs</span></h3></div></div><div class="big-n">18<small>user interviews</small></div></div>
+          <div class="top"><div class="who"><img class="logo" src="assets/logos/tvl.png" alt="" width="46" height="46"><div><div class="when">Jan 2025 — Apr 2025 · Austin, TX</div><h3>Associate Consultant <span>at Texas Venture Labs</span></h3></div></div><div class="big-n">18<small>user interviews</small></div></div>
           <p class="what">User research and go-to-market work for an EdTech venture.</p>
           <div class="more"><div class="more-in">
             <div class="wins">
@@ -408,7 +410,7 @@ html,body{overflow-x:clip}
           </div></div>
         </article>
         <article class="job" id="j5">
-          <div class="top"><div class="who"><span class="logo" style="--c:#8A1FD1" aria-hidden="true">A</span><div><div class="when">Sep 2022 — Jun 2024 · Bengaluru</div><h3>Advanced Application Analyst <span>at Accenture</span></h3></div></div><div class="big-n">10+<small>people onboarded</small></div></div>
+          <div class="top"><div class="who"><img class="logo" src="assets/logos/accenture.svg" alt="" width="46" height="46"><div><div class="when">Sep 2022 — Jun 2024 · Bengaluru</div><h3>Advanced Application Analyst <span>at Accenture</span></h3></div></div><div class="big-n">10+<small>people onboarded</small></div></div>
           <p class="what">Enterprise apps on OutSystems for banking and pharma clients.</p>
           <div class="more"><div class="more-in">
             <div class="wins">
