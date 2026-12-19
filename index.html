@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Nikhil Pillai — AI Product Engineer</title>
+<meta name="description" content="Sai Nikhil Pillai, AI Product Engineer in Austin, TX. I build AI products that hold up after launch: LLM systems in production, plus the evals and dashboards that prove they work.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sai Nikhil Pillai — AI Product Engineer">
+<meta property="og:description" content="I build AI products that hold up after launch.">
+<meta property="og:url" content="https://sainikhilp.github.io/">
+<meta property="og:image" content="https://sainikhilp.github.io/assets/photos/DSC03461_wide.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23BF5700'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14161A;--body:#4B5059;--muted:#7A7F88;--line:#ECEDEF;--soft:#F7F7F8;--or:#BF5700;--pe:#FFE2CC;--pe2:#FFF4EA;--deep:#8A3E00;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.d{font-family:"Bricolage Grotesque",Inter,sans-serif}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.sc{border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:"Bricolage Grotesque";font-weight:700;font-size:18px}
+.brand span{color:var(--or)}
+.links{display:flex;gap:28px;white-space:nowrap;font-size:14px;color:var(--body)}
+.links a:hover{color:var(--ink)}
+.cv{font-size:14px;font-weight:600;background:var(--ink);color:#fff;padding:10px 16px;border-radius:11px}
+
+/* hero */
+.hero{padding:72px 0 0}
+.hello{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--body)}
+.hello .dot{width:8px;height:8px;border-radius:8px;background:#22A06B;box-shadow:0 0 0 4px #22A06B22}
+.hero h1{font-size:96px;line-height:.95;letter-spacing:-.045em;font-weight:700;margin-top:22px;max-width:1000px}
+.hero h1 .it{font-size:108px;color:var(--or)}
+.sub{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:32px}
+.sub p{font-size:19px;line-height:1.6;color:var(--body);max-width:560px}
+.sub p b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:10px}
+.btn{font-size:15px;font-weight:600;padding:14px 20px;border-radius:12px;border:1px solid var(--line);transition:transform .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.or{background:var(--or);border-color:var(--or);color:#fff}
+.shot{margin-top:48px;position:relative;height:560px;border-radius:28px;overflow:hidden;background:#ddd url(assets/photos/DSC03461_wide.jpg) center 58%/cover}
+.shot .cap{position:absolute;left:20px;bottom:20px;display:flex;gap:8px;flex-wrap:wrap}
+.foot .motto{color:var(--or);font-weight:600}
+.chip{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);font-size:13px;font-weight:600;padding:9px 13px;border-radius:999px}
+.chip.o{background:var(--or);color:#fff}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.nums div{padding:24px 24px;border-left:1px solid var(--line)}
+.nums div:first-child{border-left:0}
+.nums b{font-family:"Bricolage Grotesque";font-size:36px;letter-spacing:-.03em;display:block}
+.nums div:first-child b{color:var(--or)}
+.nums span{font-size:13.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+
+section{padding-top:120px}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:12px}
+h2{font-family:"Bricolage Grotesque";font-size:48px;letter-spacing:-.035em;font-weight:700;line-height:1.04}
+h2 .it{color:var(--or);font-size:54px}
+
+.lead{font-family:"Bricolage Grotesque";font-size:40px;line-height:1.2;letter-spacing:-.025em;font-weight:600;max-width:900px;margin:120px auto 0;text-align:center;text-wrap:balance}
+.lead .it{color:var(--or);font-size:45px}
+.lead + section{padding-top:96px}
+/* about + photo strip */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px}
+.about .big{font-size:25px;line-height:1.45;letter-spacing:-.015em;font-weight:500;text-wrap:balance}
+.about .big .it{color:var(--or);font-size:29px}
+.about p.t{font-size:17px;line-height:1.75;color:var(--body);margin-bottom:14px}
+.about p.t b{color:var(--ink);font-weight:600}
+.strip{display:grid;grid-template-columns:1.1fr .8fr 1.1fr .9fr;gap:12px;margin-top:44px}
+.ph{border-radius:18px;height:300px;background:#ddd center/cover;position:relative;overflow:hidden}
+.ph span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px}
+
+/* experience: sticky index + cards that open on scroll */
+.xp{display:grid;grid-template-columns:260px 1fr;gap:56px;margin-top:44px}
+.idx{position:sticky;top:110px;align-self:start}
+.idx a{display:grid;grid-template-columns:3px 1fr;gap:16px;padding:10px 0;color:var(--muted)}
+.idx a i{background:var(--line);border-radius:3px;transition:background .25s}
+.idx a b{display:block;font-size:15px;font-weight:600;transition:color .25s}
+.idx a small{font-size:12.5px}
+.idx a.on{color:var(--body)}
+.idx a.on i{background:var(--or)}
+.idx a.on b{color:var(--ink)}
+.jobs{display:flex;flex-direction:column;gap:14px}
+.job{border:1px solid var(--line);border-radius:22px;padding:26px 28px;transition:border-color .3s,box-shadow .3s}
+.job.on{border-color:#F3C8A6;box-shadow:0 18px 40px -24px rgba(191,87,0,.35)}
+.job .top{display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.job .when{font-size:13.5px;color:var(--muted);font-weight:500}
+.job h3{font-family:"Bricolage Grotesque";font-size:25px;letter-spacing:-.02em;font-weight:650;margin-top:6px}
+.job h3 span{color:var(--muted);font-weight:500}
+.big-n{font-family:"Bricolage Grotesque";font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--or);white-space:nowrap;text-align:right}
+.big-n small{display:block;font-family:Inter;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.job .what{font-size:16px;line-height:1.65;color:var(--body);margin-top:10px}
+.more{overflow:hidden}
+.more-in{padding-top:18px}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.full{align-self:flex-start;margin-top:8px;font-size:14px;font-weight:600;color:var(--or);border-bottom:1.5px solid var(--pe);padding-bottom:2px}
+.win{background:var(--soft);border-radius:16px;padding:16px}
+.win h4{font-size:14.5px;font-weight:650;margin-top:10px}
+.win p{font-size:13.5px;line-height:1.55;color:var(--body);margin-top:4px}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--pe);color:var(--deep);padding:5px 10px;border-radius:999px}
+.used{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.used span{font-weight:500;color:var(--ink);background:var(--soft);padding:5px 10px;border-radius:8px}
+.bul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.bul li{font-size:15px;line-height:1.6;color:var(--body);padding-left:18px;position:relative}
+.bul li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:7px;background:var(--or)}
+
+/* projects: numbered rows */
+.plist{margin-top:40px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:60px 1fr 220px;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.prow .no{font-family:"Bricolage Grotesque";font-size:15px;font-weight:700;color:var(--or)}
+.prow h3{font-family:"Bricolage Grotesque";font-size:24px;font-weight:650;letter-spacing:-.02em}
+.prow p{font-size:15.5px;line-height:1.6;color:var(--body);margin-top:6px;max-width:620px}
+.prow .meta{display:flex;gap:16px;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.prow .meta b{color:var(--ink);font-weight:650}
+.prow .meta a{color:var(--or);font-weight:600}
+.prow .th{height:132px;border-radius:14px;background:var(--soft) center/contain no-repeat;border:1px solid var(--line)}
+
+.prow .th{transition:transform .2s var(--ease)}
+.prow h3{transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .prow:hover .th{transform:scale(1.03)}
+  .prow:hover h3{color:var(--or)}
+}
+@media (prefers-reduced-motion:reduce){.prow .th{transition:none}.prow:hover .th{transform:none}}
+/* skills proof */
+.proof{margin-top:36px;border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:220px 1fr auto;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.pr h4{font-size:17px;font-weight:650}
+.pr p{font-size:14.5px;color:var(--body);line-height:1.55}
+.pr p b{color:var(--ink);font-weight:600}
+
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.sk{border:1px solid var(--line);border-radius:22px;padding:24px}
+.sk-n{font-family:"Bricolage Grotesque";font-size:14px;font-weight:700;color:var(--or)}
+.sk h4{font-family:"Bricolage Grotesque";font-size:21px;font-weight:650;letter-spacing:-.015em;margin-top:8px}
+.sk .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.sk .chips span{font-size:13.5px;font-weight:500;background:var(--soft);padding:6px 11px;border-radius:9px}
+.sk.hl{background:var(--or);border-color:var(--or);color:#fff}
+.sk.hl .sk-n{color:#FFD3B0}
+.sk.hl .chips span{background:rgba(255,255,255,.16);color:#fff}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.teach{margin-top:14px;border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.th-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.th-head h4{font-family:"Bricolage Grotesque";font-size:21px;font-weight:650;letter-spacing:-.015em}
+.th-head h4 span{color:var(--muted);font-weight:500}
+.th-head p{font-size:15px;color:var(--body);line-height:1.6;margin-top:6px;max-width:620px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.course{background:var(--soft);border-radius:16px;padding:16px}
+.course b{display:block;font-size:14.5px;font-weight:650;margin-top:10px}
+.course .prof{display:block;font-size:13.5px;color:var(--body);margin-top:4px}
+.course small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.ed{display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:20px;padding:22px}
+.seal{width:46px;height:46px;border-radius:13px;background:var(--or);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.seal.n{background:#2B3440}
+.ed h4{font-family:"Bricolage Grotesque";font-size:18px;font-weight:650}
+.ed p{font-size:14px;color:var(--body);margin-top:3px}
+
+/* contact: tower photo */
+.contact{margin-top:120px;border-radius:32px;overflow:hidden;position:relative;min-height:560px;display:flex;align-items:flex-end;background:#333 url(assets/photos/DSC03094_wide.jpg) center 45%/cover;color:#fff}
+.contact::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,26,0) 20%,rgba(20,22,26,.82) 78%)}
+.contact .in{position:relative;padding:56px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;width:100%}
+.contact h2{color:#fff;font-size:52px;max-width:640px;text-wrap:balance}
+.contact h2 .it{color:#FFB37A;font-size:58px}
+.contact p{font-size:17px;opacity:.88;margin-top:14px;max-width:460px;line-height:1.6}
+.contact .btns{display:flex;flex-direction:column;gap:10px;min-width:260px}
+.contact .b{font-size:15px;font-weight:600;padding:15px 20px;border-radius:14px;border:1.5px solid rgba(255,255,255,.6);text-align:center}
+.contact .b.w{background:#fff;color:var(--ink);border-color:#fff}
+.foot{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:28px 0 40px}
+
+.tabs{display:none}
+.contact .b .sm{display:none}
+.dots{display:none}
+section,.contact{scroll-margin-top:80px}
+html,body{overflow-x:clip}
+
+/* tablet */
+@media (max-width:1000px){
+  .links{display:none}
+  .hero h1{font-size:72px}.hero h1 .it{font-size:82px}
+  .shot{height:440px}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div:nth-child(3){border-left:0}
+  .nums div:nth-child(n+3){border-top:1px solid var(--line)}
+  .xp{grid-template-columns:1fr}
+  .idx{display:none}
+  .wins{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .strip{grid-template-columns:repeat(2,1fr)}
+}
+/* phone */
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .bar .wrap{height:58px}
+  .bar{border-color:var(--line)}
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:none;font-size:13px;font-weight:600;color:var(--body);background:var(--soft);padding:7px 13px;border-radius:999px;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+  .tabs a.on{background:var(--ink);color:#fff}
+  section,.contact{scroll-margin-top:118px}
+  .hero{padding-top:36px}
+  .hero{padding-top:28px}
+  .hello{font-size:14px}
+  .hero h1{font-size:44px;line-height:.98;margin-top:14px}.hero h1 .it{font-size:50px}
+  .sub{grid-template-columns:1fr;gap:22px;margin-top:20px}
+  .sub p{font-size:16px}
+  .acts .btn{flex:1;text-align:center}
+  .shot{height:440px;border-radius:24px;margin-top:24px;background-position:56% 50%}
+  .shot .cap{left:14px;top:14px;bottom:auto;right:14px;flex-direction:column;align-items:flex-start}
+  .chip{font-size:12px;padding:7px 11px}
+        .nums div{padding:18px}
+  .nums b{font-size:28px}
+  section{padding-top:80px}
+  h2{font-size:34px}h2 .it{font-size:39px}
+  .about{grid-template-columns:1fr;gap:20px}
+  .lead{font-size:26px;margin-top:80px;text-align:left}.lead .it{font-size:30px}
+  .lead + section{padding-top:64px}
+  .about .big{font-size:21px}.about .big .it{font-size:24px}
+  .about p.t{font-size:16px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:32px -20px 0;padding:0 20px;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .ph{flex:0 0 210px;height:260px;scroll-snap-align:start;scroll-margin-left:20px}
+  .xp{margin-top:28px;grid-template-columns:minmax(0,1fr)}
+  .jobs,.job,.more,.more-in{min-width:0}
+  .jobs{gap:0}
+  .job,.job.on{border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 26px;box-shadow:none}
+  .job .top{gap:12px;align-items:flex-start}
+  .job .when{font-size:12.5px}
+  .big-n{font-size:24px}
+  .big-n small{font-size:11px}
+  .job h3{font-size:19px;line-height:1.2;margin-top:4px}
+  .job h3 span{display:block}
+  .job .what{font-size:15px}
+  .more-in{padding-top:16px}
+  .wins{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wins::-webkit-scrollbar{display:none}
+  .win{flex:0 0 272px;scroll-snap-align:start;scroll-margin-left:20px;border-radius:18px}
+  .win h4{font-family:"Bricolage Grotesque";font-size:17px;line-height:1.3}
+  .win p{font-size:14px}
+  .dots{display:flex;gap:5px;margin-top:12px}
+  .dots i{width:5px;height:5px;border-radius:3px;background:#D9DBDF;transition:width .25s var(--ease),background-color .25s ease}
+  .dots i.on{width:16px;background:var(--or)}
+  .used{margin-top:12px}
+  .plist{margin-top:24px}
+  .prow{grid-template-columns:92px 1fr;gap:14px;align-items:start;padding:16px 0}
+  .prow .no{display:none}
+  .prow .th{order:-1;width:92px;height:92px;border-radius:14px;background-size:cover}
+  .prow h3{font-size:17px;line-height:1.25}
+  .prow p{font-size:13.5px;line-height:1.5;margin-top:4px}
+  .prow .meta{flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px}
+  .pr{grid-template-columns:1fr;gap:6px;padding:18px 0}
+  .pr .pill{justify-self:start;margin-top:6px}
+  .edu{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .sk{padding:16px;border-radius:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+  .sk-n{font-size:13px}
+  .sk h4{font-size:17px;margin-top:0}
+  .sk .chips{flex-basis:100%;margin-top:10px}
+  .sk .chips span{font-size:13px;padding:5px 10px;border-radius:8px}
+  .edu{margin-top:24px;gap:10px}
+  .ed{padding:16px;border-radius:18px;gap:14px}
+  .seal{width:42px;height:42px;border-radius:12px;font-size:11.5px}
+  .ed h4{font-size:16px}
+  .ed p{font-size:13px}
+  .teach{padding:16px 16px 4px;border-radius:18px;margin-top:10px}
+  .th-head{gap:12px}
+  .th-head h4{font-size:17px}
+  .th-head h4 span{display:none}
+  .th-head p{font-size:13.5px;line-height:1.5}
+  .th-head .big-n{font-size:20px}
+  .courses{grid-template-columns:1fr;gap:0;margin-top:10px}
+  .course{background:none;border-radius:0;border-top:1px solid var(--line);padding:12px 0}
+  .course .pill{background:none;padding:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+  .course b{margin-top:3px}
+  .course .prof{font-size:13px;margin-top:2px}
+  .course small{font-size:12.5px;margin-top:1px}
+  .contact{min-height:540px;border-radius:24px;margin:80px -8px 0;background-position:62% 30%}
+  .contact .in{grid-template-columns:1fr;gap:18px;padding:22px}
+  .contact h2{font-size:34px}.contact h2 .it{font-size:39px}
+  .contact p{font-size:15px}
+  .contact .btns{min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .contact .b{padding:13px 12px;border-radius:999px;font-size:14px}
+  .contact .b.w{grid-column:1/-1;background:var(--or);border-color:var(--or);color:#fff;font-size:15px}
+  .contact .b .lg{display:none}.contact .b .sm{display:inline}
+  .contact .b:nth-child(2):last-child{grid-column:1/-1}
+  .contact::before{background:linear-gradient(180deg,rgba(20,22,26,.15) 0%,rgba(20,22,26,.72) 35%,rgba(20,22,26,.9) 100%)}
+  .foot{flex-direction:column-reverse;align-items:center;gap:6px;text-align:center;font-size:12.5px}
+  .foot .motto{font-size:13.5px}
+}
+</style>
+</head>
+<body id="top">
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top">Sai Nikhil Pillai<span>.</span></a>
+  <nav class="links"><a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education &amp; teaching</a><a href="#contact">Contact</a></nav>
+</div>
+<nav class="tabs" id="tabs" aria-label="Sections"><a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education &amp; teaching</a><a href="#contact">Contact</a></nav>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="hello h-in"><span class="dot"></span>Hi, I'm Sai. AI Product Engineer in Austin, TX</div>
+    <h1 class="d h-in">I build AI products that <span class="it">hold up after launch.</span></h1>
+    <div class="sub h-in">
+      <p>I take messy, high-stakes problems to <b>LLM systems in production</b>, then build the evals and dashboards that prove they work. Open to <b>AI Product Engineer</b> and <b>Forward Deployed Engineer</b> roles.</p>
+      <div class="acts"><a class="btn or" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></div>
+    </div>
+    <div class="shot" id="shot">
+      <div class="cap"><span class="chip o">🤘 Hook 'em</span><span class="chip">M.S. Information Science, UT Austin '26</span></div>
+    </div>
+  </div>
+
+
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>From engineering <span class="it">to the Forty Acres.</span></h2>
+    <div class="about">
+      <p class="big">Two years, one master's, a Longhorn family, and <span class="it">too many squirrels to count.</span></p>
+      <div>
+        <p class="t">I studied engineering at <b>NIT Karnataka</b>, spent two years building apps at <b>Accenture</b> in Bengaluru, then came to <b>UT Austin</b> for an M.S. in Information Science.</p>
+        <p class="t">Since then I've shipped document AI at <b>FHLB Dallas</b>, trained a lip-sync model at <b>Voila Voice</b>, and today I own an LLM system at <b>Texas Sports Academy</b> that decides when a student's test needs a second look.</p>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="ph" style="background-image:url(assets/photos/DSC03127_sm.jpg);background-position:58% 50%"><span>Longhorn for life</span></div>
+      <div class="ph" style="background-image:url(assets/photos/DSC03085_sm.jpg)"><span>Hook 'em 🤘</span></div>
+      <div class="ph" style="background-image:url(assets/photos/DSC03108_sm.jpg)"><span>Speedway</span></div>
+      <div class="ph" style="background-image:url(assets/photos/DSC03163.jpg);background-position:50% 55%"><span>Campus squirrel, obviously</span></div>
+    </div>
+  </section>
+
+  <p class="lead">I like the part after the demo: when users get their hands on the product and you find out if it <span class="it">actually works.</span></p>
+
+  <section id="work">
+    <div class="kicker">Experience</div>
+    <h2>Where I've <span class="it">shipped.</span></h2>
+    <div class="xp">
+      <nav class="idx" id="idx">
+        <a href="#j1"><i></i><span><b>Texas Sports Academy</b><small>2026 — now</small></span></a>
+        <a href="#j2"><i></i><span><b>Voila Voice</b><small>2026</small></span></a>
+        <a href="#j3"><i></i><span><b>FHLB Dallas</b><small>2025 — 2026</small></span></a>
+        <a href="#j4"><i></i><span><b>Texas Venture Labs</b><small>2025</small></span></a>
+        <a href="#j5"><i></i><span><b>Accenture</b><small>2022 — 2024</small></span></a>
+      </nav>
+      <div class="jobs">
+        <article class="job" id="j1">
+          <div class="top"><div><div class="when">Jul 2026 — Present · Austin, TX</div><h3>AI Product Engineer <span>at Texas Sports Academy</span></h3></div><div class="big-n">92.8%<small>flags auto-scored</small></div></div>
+          <p class="what">I own the academic-integrity system end to end: the model that reviews flags, the loop that keeps it fair, and the dashboards the ops team runs on. I partner closely with the academic operations and learning support teams who use it every day.</p>
+          <div class="more"><div class="more-in">
+            <div class="wins">
+              <div class="win"><span class="pill">92.8% auto-scored</span><h4>An LLM that reviews cheating flags</h4><p>Confidence, verbatim evidence and the policy behind every flag, across 9,424 sessions.</p></div>
+              <div class="win"><span class="pill">53% → 71%</span><h4>Evals that picked the model</h4><p>Turned the ops and learning support teams' review disagreements into a gold set + A/B harness: −38% queue at 96.8% recall; moved Haiku → Opus.</p></div>
+              <div class="win"><span class="pill">95% unattended</span><h4>One-click remediation + dashboards</h4><p>Inngest pipeline that invalidates a test and its chain and texts the family. I also own the dashboards: overturn rate, P50/P90 resolution time and SLA.</p></div>
+            </div>
+            <div class="used">Used: <span>Claude</span><span>TypeScript</span><span>Inngest</span><span>Postgres</span><span>Evals</span></div>
+          </div></div>
+        </article>
+        <article class="job" id="j2">
+          <div class="top"><div><div class="when">Jan — Apr 2026 · Austin, TX</div><h3>Machine Learning Researcher <span>at Voila Voice</span></h3></div><div class="big-n">+42%<small>sync accuracy</small></div></div>
+          <p class="what">Designed and trained a 192×192 lip-sync generator, doubling the baseline's resolution.</p>
+          <div class="more"><div class="more-in">
+            <div class="wins">
+              <div class="win"><span class="pill">2× resolution</span><h4>A sharper lip-sync model</h4><p>192×192 generator with an 8-stage U-Net, kept in sync with SyncNet supervision.</p></div>
+              <div class="win"><span class="pill">+42% sync accuracy</span><h4>Restoration-first training</h4><p>Cleaned every training frame with CodeFormer first, so the model learned from sharp examples.</p></div>
+              <div class="win"><span class="pill">−27% LPIPS</span><h4>Visibly better output</h4><p>Mouth regions came out clearer and more natural than the open-source baseline.</p></div>
+            </div>
+            <div class="used">Used: <span>PyTorch</span><span>U-Net</span><span>SyncNet</span><span>CodeFormer</span></div>
+          </div></div>
+        </article>
+        <article class="job" id="j3">
+          <div class="top"><div><div class="when">May 2025 — Apr 2026 · Remote</div><h3>Business Intelligence Analyst <span>at FHLB Dallas</span></h3></div><div class="big-n">90–98%<small>extraction confidence</small></div></div>
+          <p class="what">Document AI that reads VOEs, tax returns and member certifications, plus an AI request portal.</p>
+          <div class="more"><div class="more-in">
+            <div class="wins">
+              <div class="win"><span class="pill">90–98% confidence</span><h4>Document AI pipelines</h4><p>Azure Document Intelligence models that pull fields and tables from financial documents.</p></div>
+              <div class="win"><span class="pill">92% accuracy</span><h4>Sorting loan packages</h4><p>Mistral workflows that split a package into document types and extract each field.</p></div>
+              <div class="win"><span class="pill">Legal + security</span><h4>AI request portal</h4><p>Power Automate approvals, built with legal and security teams to set review rules for AI use cases.</p></div>
+            </div>
+            <div class="used">Used: <span>Azure AI</span><span>Mistral</span><span>SQL</span><span>Power Automate</span></div>
+          </div></div>
+        </article>
+        <article class="job" id="j4">
+          <div class="top"><div><div class="when">Jan — May 2025 · Austin, TX</div><h3>Associate Consultant <span>at Texas Venture Labs</span></h3></div><div class="big-n">18<small>user interviews</small></div></div>
+          <p class="what">User research and go-to-market work for an EdTech venture.</p>
+          <div class="more"><div class="more-in">
+            <div class="wins">
+              <div class="win"><span class="pill">18 interviews</span><h4>Market validation</h4><p>Students, recruiters and university staff, plus a 70+ student survey on soft-skill training.</p></div>
+              <div class="win"><span class="pill">15 funding options</span><h4>Funding roadmap</h4><p>Compared 8 VC firms, 5 grants and 2 accelerators, and recommended SBIR Phase I and IES grants.</p></div>
+              <div class="win"><span class="pill">6 platforms</span><h4>Finding open space</h4><p>Benchmarked platforms like LinkedIn to shape the venture's positioning and go-to-market.</p></div>
+            </div>
+          </div></div>
+        </article>
+        <article class="job" id="j5">
+          <div class="top"><div><div class="when">Sep 2022 — Jun 2024 · Bengaluru</div><h3>Advanced Application Analyst <span>at Accenture</span></h3></div><div class="big-n">10+<small>people onboarded</small></div></div>
+          <p class="what">Enterprise apps on OutSystems for banking and pharma clients.</p>
+          <div class="more"><div class="more-in">
+            <div class="wins">
+              <div class="win"><span class="pill">Role-based access</span><h4>Loan registration app</h4><p>Shipped on OutSystems with secure SQL operations and input validation.</p></div>
+              <div class="win"><span class="pill">Reusable components</span><h4>Prototype UI redesign</h4><p>Rebuilt a game prototype around shared modules, so new screens were assembled, not built from scratch.</p></div>
+              <div class="win"><span class="pill">10+ people</span><h4>Roche onboarding</h4><p>Ran tailored training so the Roche team adopted monday.com automation and workflows.</p></div>
+            </div>
+            <div class="used">Used: <span>OutSystems</span><span>SQL</span><span>monday.com</span></div>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="kicker">Projects</div>
+    <h2>Things I built <span class="it">on my own.</span></h2>
+    <div class="plist">
+      <div class="prow"><div class="no">01</div><div><h3>Dashcam speed prediction</h3><p>Fine-tuned a model to read a car's speed from dashcam video alone.</p><div class="meta"><span><b>34.7 → 5.0</b> MSE</span><span>PyTorch · OpenCV</span><a href="https://github.com/sainikhilp" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="th" style="background-image:url(assets/dash_results.png)"></div></div>
+      <div class="prow"><div class="no">02</div><div><h3>StudyMate, a RAG tutor</h3><p>Answers from the syllabus and textbook with FAISS and GPT-4o mini, and weighs three models on cost vs. human-rated quality.</p><div class="meta"><span><b>3</b> models compared</span><span>FAISS · OpenAI · Gradio</span><a href="https://github.com/sainikhilp" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="th" style="background-image:url(assets/sm_cost.png)"></div></div>
+      <div class="prow"><div class="no">03</div><div><h3>Nursing curriculum mapper</h3><p>Maps UT School of Nursing syllabi to AACN competency domains with classical NLP and RAG.</p><div class="meta"><span>NLP · RAG</span><a href="https://github.com/sainikhilp" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="th" style="background-image:url(assets/nursing_approach.jpg)"></div></div>
+      <div class="prow"><div class="no">04</div><div><h3>RideStream lakehouse</h3><p>Batch and Event Hubs streaming into a Databricks star schema for ride-hailing analytics.</p><div class="meta"><span>Databricks · Azure</span><a href="https://github.com/sainikhilp" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="th" style="background-image:url(assets/ride_arch.png)"></div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">Skills</div>
+    <h2>What I <span class="it">work with.</span></h2>
+    <div class="skills">
+      <div class="sk hl"><div class="sk-n">01</div><h4>AI &amp; LLMs</h4><div class="chips"><span>Claude</span><span>OpenAI</span><span>LLM evals</span><span>Prompt engineering</span><span>RAG</span><span>LangGraph</span><span>LangChain</span><span>PyTorch</span></div></div>
+      <div class="sk"><div class="sk-n">02</div><h4>Engineering</h4><div class="chips"><span>Python</span><span>TypeScript</span><span>SQL</span><span>Postgres</span><span>REST APIs</span><span>Inngest</span><span>Git</span></div></div>
+      <div class="sk"><div class="sk-n">03</div><h4>Data</h4><div class="chips"><span>dbt</span><span>Databricks</span><span>Snowflake</span><span>Azure Data Factory</span><span>Event Hubs</span><span>Power BI</span><span>Tableau</span></div></div>
+      <div class="sk"><div class="sk-n">04</div><h4>Product &amp; people</h4><div class="chips"><span>User interviews</span><span>Metrics &amp; dashboards</span><span>Stakeholder alignment</span><span>Rollout</span><span>Training &amp; onboarding</span></div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="kicker">Education &amp; teaching</div>
+    <h2>Where I learned, <span class="it">and helped others learn.</span></h2>
+    <div class="edu">
+      <div class="ed"><div class="seal">UT</div><div><h4>The University of Texas at Austin</h4><p>M.S. Information Science · 3.92 GPA · 2026</p></div></div>
+      <div class="ed"><div class="seal n">NIT</div><div><h4>NIT Karnataka</h4><p>Bachelor of Technology · 2022</p></div></div>
+    </div>
+    <div class="teach">
+      <div class="th-head"><div><h4>Teaching Assistant <span>at UT Austin</span></h4><p>Four semesters helping students through data science, machine learning and statistics, alongside my own master's.</p></div><div class="big-n">4<small>semesters</small></div></div>
+      <div class="courses">
+        <div class="course"><span class="pill">Fall 2024</span><b>Intro to Human-Centered Data Science</b><span class="prof">Dr. Abhijit Mitra</span><small>School of Information</small></div>
+        <div class="course"><span class="pill">Spring + Fall 2025</span><b>Introduction to Machine Learning</b><span class="prof">Dr. Stathis Tompaidis</span><small>McCombs School of Business</small></div>
+        <div class="course"><span class="pill">Spring 2026</span><b>Probability and Statistics</b><span class="prof">Dr. Kara Kockelman</span><small>Cockrell School of Engineering</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="in">
+      <div>
+        <h2>If your team ships AI to real users, <span class="it">I'd love to be part of it.</span></h2>
+        <p>I'm open to AI Product Engineer and Forward Deployed Engineer roles, and always happy to swap notes on what you're building.</p>
+      </div>
+      <div class="btns"><a class="b w" href="mailto:csainikhil123@gmail.com"><span class="lg">csainikhil123@gmail.com</span><span class="sm">Email me</span></a><!-- LinkedIn: add URL then uncomment <a class="b" href="LINKEDIN_URL" target="_blank" rel="noopener">LinkedIn</a> --><a class="b" href="https://github.com/sainikhilp" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </div>
+  <div class="foot"><span>© 2026 Sai Nikhil Pillai · Made in Austin, TX</span><span class="motto">What starts here changes the world. Hook 'em 🤘</span></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.classList.toggle('sc',scrollY>8),{passive:true});
+
+const jobs=[...document.querySelectorAll('.job')];
+const idxLinks=[...document.querySelectorAll('#idx a')];
+const setActive=i=>{jobs.forEach((j,k)=>j.classList.toggle('on',k===i));idxLinks.forEach((a,k)=>a.classList.toggle('on',k===i));};
+setActive(0);
+
+// Phone: swipe-row position dots under each role's highlight cards
+document.querySelectorAll('.wins').forEach(row=>{
+  const cards=row.querySelectorAll('.win');
+  const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');
+  cards.forEach((_,k)=>{const d=document.createElement('i');if(!k)d.className='on';dots.appendChild(d);});
+  row.after(dots);
+  let raf=0;
+  row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+    const max=row.scrollWidth-row.clientWidth;
+    const k=max<=0?0:Math.round(row.scrollLeft/max*(cards.length-1));
+    [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k));
+  });},{passive:true});
+});
+
+// Phone: highlight the section tab you're in and keep it in view
+const tabs=document.getElementById('tabs');
+const tabLinks=[...tabs.querySelectorAll('a')];
+const setTab=i=>{tabLinks.forEach((a,k)=>a.classList.toggle('on',k===i));
+  const a=tabLinks[i];if(a&&tabs.scrollWidth>tabs.clientWidth){tabs.scrollTo({left:a.offsetLeft-20,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}};
+
+if(window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  const mm=gsap.matchMedia();
+
+  // Active-role highlight runs for everyone (it's a colour change, not motion)
+  jobs.forEach((job,i)=>ScrollTrigger.create({trigger:job,start:'top 55%',end:'bottom 55%',onToggle:s=>{if(s.isActive)setActive(i);}}));
+
+  tabLinks.forEach((a,i)=>{const sec=document.querySelector(a.getAttribute('href'));
+    if(sec)ScrollTrigger.create({trigger:sec,start:'top 45%',end:'bottom 45%',onToggle:s=>{if(s.isActive)setTab(i);}});});
+
+  mm.add('(prefers-reduced-motion: no-preference)',()=>{
+    // 1. Hero: lines rise in once, staggered
+    gsap.from('.h-in',{y:18,opacity:0,duration:.7,ease:'power3.out',stagger:.08});
+    gsap.from('#shot',{y:24,opacity:0,duration:.9,ease:'power3.out',delay:.25});
+
+    // 2. Hero photo widens from an inset frame to full as you scroll past it
+    gsap.fromTo('#shot',{clipPath:'inset(0% 5% 0% 5% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',
+      scrollTrigger:{trigger:'#shot',start:'top 85%',end:'top 25%',scrub:.6}});
+
+    // 3. Experience: each role's details open when the card reaches the middle of the screen, and stay open
+    jobs.slice(1).forEach(job=>{
+      const more=job.querySelector('.more');
+      gsap.set(more,{height:0,opacity:0});
+      ScrollTrigger.create({trigger:job,start:'top 62%',once:true,onEnter:()=>{
+        gsap.to(more,{height:'auto',opacity:1,duration:.55,ease:'power3.out',onComplete:()=>ScrollTrigger.refresh()});
+        gsap.from(more.querySelectorAll('.win, .bul li, .used'),{y:10,opacity:0,duration:.45,ease:'power3.out',stagger:.06,delay:.12});
+      }});
+    });
+
+    // 4. Photo strip and project rows fade up as a group
+    gsap.set('.ph, .prow, .sk, .ed, .teach',{y:16,opacity:0});
+    ScrollTrigger.batch('.ph, .prow, .sk, .ed, .teach',{start:'top 92%',once:true,
+      onEnter:els=>gsap.to(els,{y:0,opacity:1,duration:.6,ease:'power3.out',stagger:.07,overwrite:true})});
+  });
+}
+</script>
+</body>
+</html>
