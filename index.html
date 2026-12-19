@@ -133,7 +133,8 @@ h2 .it{color:var(--or);font-size:54px}
   .prow:hover .th{transform:scale(1.03)}
   .prow:hover h3{color:var(--or)}
 }
-@media (prefers-reduced-motion:reduce){.prow .th{transition:none}.prow:hover .th{transform:none}}
+@media (prefers-reduced-motion:reduce){.prow .th{transition:none}.prow:hover .th{transform:none}.ph,.ph span{transition:none!important}}
+.stackbar{display:none}
 /* skills proof */
 .proof{margin-top:36px;border-top:1px solid var(--line)}
 .pr{display:grid;grid-template-columns:220px 1fr auto;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -229,9 +230,14 @@ html,body{overflow-x:clip}
   .lead + section{padding-top:64px}
   .about .big{font-size:21px}.about .big .it{font-size:24px}
   .about p.t{font-size:16px}
-  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:32px -20px 0;padding:0 20px;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .ph{flex:0 0 210px;height:260px;scroll-snap-align:start;scroll-margin-left:20px}
+  /* About photos: polaroid stack, swipe or tap to flip */
+  .strip{display:block;position:relative;height:396px;margin:36px 0 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .ph{position:absolute;left:50%;top:16px;width:250px;height:342px;margin-left:-125px;border:12px solid #fff;border-bottom-width:50px;border-radius:6px;background-clip:padding-box;overflow:visible;box-shadow:0 1px 2px rgba(20,22,26,.12),0 14px 32px rgba(20,22,26,.16);transition:transform .5s var(--ease);cursor:grab;-webkit-tap-highlight-color:transparent}
+  .ph.drag{transition:none;cursor:grabbing}
+  .ph span{left:0;right:0;bottom:-40px;background:none;padding:0;border-radius:0;text-align:center;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:22px;color:var(--ink);opacity:0;transition:opacity .2s ease}
+  .ph.top span{opacity:1}
+  .stackbar{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 0;padding:10px 14px;border:0;background:none;font:500 13px/1 Inter,sans-serif;color:var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .stackbar svg{width:16px;height:16px;flex:none}
   .xp{margin-top:28px;grid-template-columns:minmax(0,1fr)}
   .jobs,.job,.more,.more-in{min-width:0}
   .jobs{gap:44px}
@@ -365,6 +371,7 @@ html,body{overflow-x:clip}
       <div class="ph" style="background-image:url(assets/photos/DSC03108_sm.jpg)"><span>Speedway</span></div>
       <div class="ph" style="background-image:url(assets/photos/DSC03163.jpg);background-position:50% 55%"><span>Campus squirrel, obviously</span></div>
     </div>
+    <button class="stackbar" type="button" aria-label="Show next photo"><svg viewBox="0 0 24 24" fill="none" stroke="#BF5700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8l4 4-4 4M6 8l-4 4 4 4M2 12h20"/></svg>Swipe to flip through · <span class="cnt">1 of 4</span></button>
   </section>
 
   <p class="lead">I like the part after the demo: when users get their hands on the product and you find out if it <span class="it">actually works.</span></p>
@@ -520,6 +527,37 @@ document.querySelectorAll('.wins').forEach(row=>{
   });},{passive:true});
 });
 
+// Phone: About photos as a polaroid stack. Swipe (or tap) the top photo to send it to the back.
+(()=>{
+  const strip=document.querySelector('.strip'),bar=document.querySelector('.stackbar');if(!strip||!bar)return;
+  const mq=matchMedia('(max-width:700px)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const cards=[...strip.querySelectorAll('.ph')],cnt=bar.querySelector('.cnt');
+  const order=[0,3,1,2].map(i=>cards[i]).filter(Boolean); // squirrel second
+  const POS=[[0,0,-1.5],[-18,10,-9],[18,8,8],[0,14,3]];
+  let k=0,busy=false;
+  const place=()=>{order.forEach((c,p)=>{const[x,y,r]=POS[Math.min(p,3)];c.classList.toggle('top',!p);c.style.zIndex=10-p;c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;});cnt.textContent=`${k+1} of ${order.length}`;};
+  const rotate=()=>{order.push(order.shift());k=(k+1)%order.length;place();};
+  const next=(dir=1)=>{if(busy||!mq.matches)return;
+    if(rm.matches){rotate();return;}
+    busy=true;order[0].style.transform=`translate(${dir*340}px,-12px) rotate(${dir*18}deg)`;
+    setTimeout(()=>{rotate();busy=false;},230);};
+  let pid=null,sx=0,sy=0,dx=0,drag=false,t0=0;
+  strip.addEventListener('pointerdown',e=>{if(!mq.matches||busy||!order[0].contains(e.target))return;
+    pid=e.pointerId;sx=e.clientX;sy=e.clientY;dx=0;drag=false;t0=performance.now();});
+  strip.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const mx=e.clientX-sx,my=e.clientY-sy;
+    if(!drag){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)){drag=true;order[0].classList.add('drag');strip.setPointerCapture(pid);}
+      else if(Math.abs(my)>10){pid=null;return;}else return;}
+    dx=mx;order[0].style.transform=`translate(${dx}px,${Math.abs(dx)*.05}px) rotate(${-1.5+dx*.06}deg)`;});
+  const end=e=>{if(e.pointerId!==pid)return;pid=null;
+    if(!drag){if(e.type==='pointerup')next(1);return;}
+    order[0].classList.remove('drag');const v=Math.abs(dx)/(performance.now()-t0);
+    if(Math.abs(dx)>80||v>.5)next(Math.sign(dx)||1);else place();};
+  strip.addEventListener('pointerup',end);strip.addEventListener('pointercancel',end);
+  bar.addEventListener('click',()=>next(1));
+  const apply=()=>{if(mq.matches)place();else cards.forEach(c=>{c.style.transform='';c.style.zIndex='';c.classList.remove('top');});};
+  mq.addEventListener('change',apply);apply();
+})();
+
 // Phone: highlight the section tab you're in and keep it in view
 const tabs=document.getElementById('tabs');
 const tabLinks=[...tabs.querySelectorAll('a')];
@@ -556,8 +594,10 @@ if(window.gsap&&window.ScrollTrigger){
     });
 
     // 4. Photo strip and project rows fade up as a group
-    gsap.set('.ph, .prow, .sk, .ed, .teach',{y:16,opacity:0});
-    ScrollTrigger.batch('.ph, .prow, .sk, .ed, .teach',{start:'top 92%',once:true,
+    // (on phones the photos are a draggable stack, so the stack fades up as one piece instead)
+    const rv=(matchMedia('(max-width:700px)').matches?'.strip, .stackbar':'.ph')+', .prow, .sk, .ed, .teach';
+    gsap.set(rv,{y:16,opacity:0});
+    ScrollTrigger.batch(rv,{start:'top 92%',once:true,
       onEnter:els=>gsap.to(els,{y:0,opacity:1,duration:.6,ease:'power3.out',stagger:.07,overwrite:true})});
   });
 }
